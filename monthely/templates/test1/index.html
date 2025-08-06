@@ -1,0 +1,15 @@
+{%extends "base.html"%}
+<!DOCTYPE html>
+{% block titlee %} hello world{% endblock %}
+
+{%block bodyy%}
+    {% include "test1/include/header.html" %}
+    <ul>
+        {% for i in text%}
+        <li><a href="{{ i }}">{{ i }}</a></li>
+        {% endfor %}
+
+    </ul>
+
+{%endblock%}
+</html>

@@ -1,36 +1,36 @@
 from django.shortcuts import render
-from django.http import HttpResponse, HttpResponseNotFound
+from django.http import HttpResponse, HttpResponseNotFound, HttpResponseRedirect
 
 # Create your views here.
 
+kisa2 = {
+    "jan": "This is a jan test",
+    "feb": "This is a feb test",
+    "mar": "This is a mar test",
+    "apr": "This is a apr test",
+    "may": "This is a may test",
+    "jun": "This is a jun test",
+    "jul": "This is a jul test",
+    "aug": "This is a aug test",
+    "sep": "This is a sep test",
+    "oct": "This is a oct test",
+    "nov": "This is a nov test",
+    "dec": "This is a dec test"
+}
+
+
+def kisa_number(request, ali):
+    mon = list(kisa2.keys())
+    if ali > len(kisa2):
+        return HttpResponseNotFound("Month not found")
+
+    redirect = mon[ali-1]
+    return render(request,"test1/index.html",{"text":mon}) 
+
 
 def kisa(request, ali):
-    test = None
-    if ali == "jan":
-        test = "This is a jan test"
-    elif ali == "feb":
-        test = "This is a feb test"
-    elif ali == "mar":
-        test = "This is a mar test"
-    elif ali == "apr":
-        test = "This is a apr test"
-    elif ali == "may":
-        test = "This is a may test"
-    elif ali == "jun":
-        test = "This is a jun test"
-    elif ali == "jul":
-        test = "This is a jul test"
-    elif ali == "aug":
-        test = "This is a aug test"
-
-    elif ali == "sep":
-        test = "This is a sep test"
-    elif ali == "oct":
-        test = "This is a oct test"
-    elif ali == "nov":
-        test = "This is a nov test"
-    elif ali == "dec":
-        test = "This is a dec test"
-    else:
-        return HttpResponseNotFound("This is not a valid month")
-    return HttpResponse(f"<h1>{test}</h1>")
+    try:
+        test = kisa2[ali]
+        return HttpResponse(test)
+    except:
+        return HttpResponseNotFound("Month not found")
